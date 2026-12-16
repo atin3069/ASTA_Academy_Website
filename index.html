@@ -681,6 +681,182 @@
     .badge-text { font-size: 13px; }
   }
 
+
+  /* ========== SUBJECTS WE TEACH SECTION ========== */
+  .subjects-section {
+    background: var(--cream, #f8f6f0);
+    padding: 72px 24px 56px;
+  }
+  .subjects-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .subjects-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .subjects-eyebrow {
+    display: inline-block;
+    background: #eaf1fb;
+    color: #1e3a6f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+  }
+  .subjects-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #1e3a6f;
+    margin-bottom: 0;
+    line-height: 1.2;
+  }
+  .subjects-title em {
+    color: #2563a8;
+    font-style: italic;
+  }
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .subject-column {
+    background: #fff;
+    border: 1px solid #d4d4d0;
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .subject-column:hover {
+    border-color: #2563a8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,58,111,0.08);
+  }
+  .col-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e8a838;
+  }
+  .col-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .col-icon.satact { background: #FFF3CD; }
+  .col-icon.ap { background: #eaf1fb; }
+  .col-icon.hs { background: #e1f5ee; }
+  .col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e3a6f;
+    line-height: 1.15;
+  }
+  .col-count {
+    font-size: 11px;
+    color: #6B6B6E;
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .subject-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+  .subject-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #f8f6f0;
+    border-radius: 7px;
+    font-size: 14px;
+    color: #1C1C1E;
+    transition: background 0.15s;
+  }
+  .subject-list li:hover {
+    background: #fef5e0;
+  }
+  .subject-list li::before {
+    content: "\2713";
+    color: #1f7a5c;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .subject-list li.featured {
+    background: #fef5e0;
+    font-weight: 600;
+    color: #1e3a6f;
+  }
+  .subjects-cta {
+    background: #1e3a6f;
+    border-radius: 16px;
+    padding: 36px 40px;
+    text-align: center;
+    color: #fff;
+    margin-top: 16px;
+  }
+  .subjects-cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .subjects-cta p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    max-width: 580px;
+    margin: 0 auto 24px;
+  }
+  .subjects-cta .btn-cta {
+    display: inline-block;
+    background: #e8a838;
+    color: #1e3a6f;
+    padding: 13px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.15s;
+  }
+  .subjects-cta .btn-cta:hover {
+    background: #d69423;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(232,168,56,0.4);
+  }
+  .subjects-cta .cta-secondary {
+    display: inline-block;
+    margin-left: 18px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: underline;
+    font-size: 14px;
+  }
+  @media (max-width: 900px) {
+    .subjects-grid { grid-template-columns: 1fr; gap: 16px; }
+    .subjects-title { font-size: 28px; }
+    .subjects-section { padding: 48px 16px 40px; }
+    .subjects-cta { padding: 28px 20px; }
+    .subjects-cta .cta-secondary { display: block; margin-left: 0; margin-top: 14px; }
+  }
+
 </style>
 </head>
 <body>
@@ -740,43 +916,87 @@
   </div>
 </div>
 
-<!-- WHAT WE OFFER -->
-<div class="offer-section">
-  <div class="offer-inner">
-    <div class="offer-kicker">Two Paths · One Tutor</div>
-    <h2 class="offer-title">What we offer</h2>
+<!-- SUBJECTS WE TEACH -->
+<section class="subjects-section">
+  <div class="subjects-container">
 
-    <div class="offer-grid">
+    <div class="subjects-head">
+      <div class="subjects-eyebrow">What we teach</div>
+      <h2 class="subjects-title">Subjects We Teach <em>— from middle school through AP</em></h2>
+    </div>
 
-      <div class="offer-card">
-        <h3>Test Prep</h3>
-        <p class="offer-desc">Comprehensive prep for the tests that matter most for college admissions.</p>
-        <ul class="offer-list">
-          <li>SAT Math &amp; Reading/Writing</li>
+    <div class="subjects-grid">
+
+      <!-- Column 1: SAT / ACT Prep -->
+      <div class="subject-column">
+        <div class="col-header">
+          <div class="col-icon satact">📐</div>
+          <div>
+            <div class="col-title">SAT &amp; ACT Prep</div>
+            <div class="col-count">7 courses</div>
+          </div>
+        </div>
+        <ul class="subject-list">
+          <li class="featured">Full SAT Prep</li>
+          <li>SAT Math</li>
+          <li>SAT Reading &amp; Writing</li>
+          <li class="featured">Full ACT Prep</li>
           <li>ACT Math</li>
-          <li>AP Calculus (AB &amp; BC)</li>
-          <li>AP Statistics &amp; AP Pre-Calculus</li>
+          <li>ACT Science</li>
+          <li>ACT English &amp; Reading</li>
         </ul>
-        <p class="offer-note">Free 1-hour consultation + diagnostic. Personalized study plan based on what your student actually needs.</p>
-        <a class="offer-cta" href="student-intake.html">Enroll your student →</a>
       </div>
 
-      <div class="offer-card">
-        <h3>School Math</h3>
-        <p class="offer-desc">Ongoing 1-on-1 help with the math your student is learning right now.</p>
-        <ul class="offer-list">
-          <li>Middle school math</li>
-          <li>Algebra I &amp; II, Geometry, Pre-Calculus</li>
-          <li>High school &amp; AP Calculus</li>
-          <li>College math (Calculus 1/2, Linear Algebra, Differential Equations)</li>
+      <!-- Column 2: Advanced Placement -->
+      <div class="subject-column">
+        <div class="col-header">
+          <div class="col-icon ap">🎓</div>
+          <div>
+            <div class="col-title">Advanced Placement</div>
+            <div class="col-count">5 AP courses</div>
+          </div>
+        </div>
+        <ul class="subject-list">
+          <li class="featured">AP Calculus (AB &amp; BC)</li>
+          <li>AP Physics 1</li>
+          <li>AP Physics 2</li>
+          <li>AP Chemistry</li>
+          <li>AP Statistics</li>
         </ul>
-        <p class="offer-note">Weekly sessions, in person or online. Build real understanding, not memorized procedures.</p>
-        <a class="offer-cta" href="student-intake.html">Enroll your student →</a>
+      </div>
+
+      <!-- Column 3: High School -->
+      <div class="subject-column">
+        <div class="col-header">
+          <div class="col-icon hs">📚</div>
+          <div>
+            <div class="col-title">High School Math &amp; Science</div>
+            <div class="col-count">7 courses</div>
+          </div>
+        </div>
+        <ul class="subject-list">
+          <li>Algebra I</li>
+          <li>Algebra II</li>
+          <li>Geometry</li>
+          <li class="featured">Precalculus</li>
+          <li>Physics</li>
+          <li>Chemistry</li>
+          <li>Biology</li>
+        </ul>
       </div>
 
     </div>
+
+    <!-- Bottom CTA -->
+    <div class="subjects-cta">
+      <h3>Don't see what your student needs?</h3>
+      <p>We also help with middle school math and college-level courses including Calculus 1/2, Linear Algebra, and Differential Equations. Tell us about your student and we'll let you know if we're a fit.</p>
+      <a href="student-intake.html" class="btn-cta">Enroll Your Student →</a>
+      <a href="https://calendly.com/ashu3069usa" target="_blank" class="cta-secondary">or book a free call →</a>
+    </div>
+
   </div>
-</div>
+</section>
 
 <!-- DR JAIN BIO -->
 <div class="bio-section">

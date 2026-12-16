@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Intake Form — ASTA Academy</title>
+<meta name="description" content="Enroll your student with ASTA Academy. Tell us about your student's goals and we'll follow up to schedule a free consultation with Dr. Ashu Jain.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1e3a6f;
+    --navy-light: #2563a8;
+    --gold: #e8a838;
+    --gold-soft: #fef5e0;
+    --cream: #f8f6f0;
+    --green: #1f7a5c;
+    --green-soft: #e1f5ee;
+    --blue-soft: #eaf1fb;
+    --red: #993c1d;
+    --red-soft: #faece7;
+    --text: #1C1C1E;
+    --text-muted: #6B6B6E;
+    --border: #d4d4d0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .nav-logo-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a.active { color: var(--gold); font-weight: 500; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,168,56,0.2);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(232,168,56,0.4);
+  }
+
+  /* FORM CONTAINER */
+  .container {
+    max-width: 900px;
+    margin: -32px auto 60px;
+    padding: 0 20px;
+  }
+
+  .form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(30,58,111,0.08);
+    padding: 40px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: 44px;
+    margin-top: -16px;
+    margin-bottom: 18px;
+  }
+
+  /* FIELDS */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .field-full { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  label .required { color: var(--red); }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.1);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* CHECKBOX GROUPS */
+  .checkbox-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .checkbox-group {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .checkbox-group h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .checkbox-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--navy);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .checkbox-item:hover { color: var(--navy); }
+  .other-input {
+    margin-top: 6px;
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  /* SLOT TIMES - different layout (2 cols) */
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px;
+  }
+  .slot-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 12px;
+    background: var(--cream);
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .slot-item:hover {
+    background: var(--blue-soft);
+    border-color: var(--navy-light);
+  }
+  .slot-item input {
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  /* SUBMIT */
+  .submit-area {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+    text-align: center;
+  }
+  .submit-btn {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .submit-btn:hover {
+    background: #d69423;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(232,168,56,0.4);
+  }
+  .submit-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  /* PRIVACY NOTE */
+  .privacy-note {
+    background: var(--blue-soft);
+    border: 1px solid #c7dbf4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .privacy-note strong { color: var(--navy); }
+
+  /* HONEYPOT (hide from humans, bots fill it) */
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px 36px; }
+    .hero h1 { font-size: 28px; }
+    .form-card { padding: 24px 20px; }
+    .field-row { grid-template-columns: 1fr; }
+    .checkbox-groups { grid-template-columns: 1fr; }
+    .slot-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    nav { padding: 0 20px; }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <svg width="34" height="34" viewBox="0 0 48 48">
+      <rect x="2" y="2" width="42" height="42" rx="4" fill="#1a3a5c" stroke="#ddd" stroke-width="0.5"/>
+      <rect x="22" y="2" width="22" height="42" fill="#2563a8"/>
+      <line x1="22" y1="2" x2="22" y2="44" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      <polygon points="22,6 24.5,13 32,13 26,17.5 28.5,24.5 22,20.5 15.5,24.5 18,17.5 12,13 19.5,13" fill="#EF9F27"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">ASTA Academy</span>
+      <span class="nav-logo-sub">Math &amp; Science Tutoring</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="sat-math.html">SAT Math Prep</a>
+    <a href="question-bank.html">Question Bank</a>
+    <a href="mock-test.html">Diagnostic Test</a>
+    <a href="student-intake.html" class="active">Enroll</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Student Intake Form</div>
+  <h1>Start with a Free Consultation</h1>
+  <p>Tell us about your student. Dr. Jain will review your form and reach out within 24 hours to schedule your free consultation and diagnostic assessment.</p>
+</div>
+
+<!-- FORM -->
+<div class="container">
+  <div class="form-card">
+
+    <div class="privacy-note">
+      <strong>🔒 Your information is kept private.</strong> We'll use it only to contact you about tutoring with ASTA Academy. We never share or sell your contact details.
+    </div>
+
+    <!--
+      NETLIFY FORM NOTES:
+      - name="student-intake" → how it appears in Netlify dashboard
+      - data-netlify="true" → enables Netlify form handling
+      - netlify-honeypot="bot-field" → spam protection
+      - All checkbox groups use bracket notation so Netlify groups multiple values
+    -->
+    <form name="student-intake"
+          method="POST"
+          action="/thank-you.html"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field">
+
+      <!-- Required hidden input for Netlify -->
+      <input type="hidden" name="form-name" value="student-intake">
+
+      <!-- Honeypot (hidden from humans, bots will fill it and be blocked) -->
+      <p class="honeypot">
+        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+      </p>
+
+      <!-- ========== SECTION 1: STUDENT INFO ========== -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div class="section-title">Student &amp; Contact Information</div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="student-name">Student Name <span class="required">*</span></label>
+            <input type="text" id="student-name" name="student_name" required>
+          </div>
+          <div>
+            <label for="current-grade">Current Grade <span class="required">*</span></label>
+            <select id="current-grade" name="current_grade" required>
+              <option value="">— Select grade —</option>
+              <option>4th grade</option>
+              <option>5th grade</option>
+              <option>6th grade</option>
+              <option>7th grade</option>
+              <option>8th grade</option>
+              <option>9th grade (Freshman)</option>
+              <option>10th grade (Sophomore)</option>
+              <option>11th grade (Junior)</option>
+              <option>12th grade (Senior)</option>
+              <option>College freshman</option>
+              <option>College sophomore</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="email">Parent/Guardian Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div>
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+          </div>
+        </div>
+
+        <div class="field-row field-full" style="grid-template-columns: 1fr;">
+          <div>
+            <label for="parent-name">Parent/Guardian Name <span class="required">*</span></label>
+            <input type="text" id="parent-name" name="parent_name" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SECTION 2: SUBJECTS NEEDED ========== -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div class="section-title">Subjects Needed</div>
+        </div>
+        <p class="section-sub">Check all that apply. You can select multiple subjects across categories.</p>
+
+        <div class="checkbox-groups">
+
+          <!-- COLUMN 1: SAT/ACT Prep -->
+          <div class="checkbox-group">
+            <h4>SAT / ACT Prep</h4>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="SAT Math"> SAT Math</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="SAT Reading &amp; Writing"> SAT Reading &amp; Writing</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="Full SAT Prep"> Full SAT Prep</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="ACT Math"> ACT Math</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="ACT Science"> ACT Science</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="ACT English &amp; Reading"> ACT English &amp; Reading</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="Full ACT Prep"> Full ACT Prep</label>
+          </div>
+
+          <!-- COLUMN 2: Advanced Placement -->
+          <div class="checkbox-group">
+            <h4>Advanced Placement (AP)</h4>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="AP Calculus AB"> AP Calculus AB</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="AP Calculus BC"> AP Calculus BC</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="AP Physics 1"> AP Physics 1</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="AP Physics 2"> AP Physics 2</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="AP Chemistry"> AP Chemistry</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="AP Statistics"> AP Statistics</label>
+          </div>
+
+          <!-- COLUMN 3: High School -->
+          <div class="checkbox-group">
+            <h4>High School</h4>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Algebra I"> Algebra I</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Algebra II"> Algebra II</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Geometry"> Geometry</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Precalculus"> Precalculus</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Physics"> Physics</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Chemistry"> Chemistry</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects[]" value="HS Biology"> Biology</label>
+          </div>
+
+        </div>
+
+        <!-- Other subject -->
+        <div style="margin-top: 16px;">
+          <label for="other-subject">Other subject (not listed above):</label>
+          <input type="text" id="other-subject" name="other_subject" placeholder="e.g., Middle school math, college calculus, SAT subject test...">
+        </div>
+      </div>
+
+      <!-- ========== SECTION 3: GOALS & NOTES ========== -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div class="section-title">Goals &amp; Notes</div>
+        </div>
+
+        <div class="field-row field-full" style="grid-template-columns: 1fr;">
+          <div>
+            <label for="academic-goal">Primary Academic Goal <span class="required">*</span></label>
+            <textarea id="academic-goal" name="academic_goal" required placeholder="e.g., 'Score 1400+ on the SAT', 'Pass Algebra II with a B or better', 'Get a 5 on AP Calculus BC', 'Catch up on math I missed last year'"></textarea>
+          </div>
+        </div>
+
+        <div class="field-row field-full" style="grid-template-columns: 1fr;">
+          <div>
+            <label for="accommodations">Learning Accommodations or Notes (optional)</label>
+            <textarea id="accommodations" name="accommodations" placeholder="Any learning differences (ADHD, dyslexia, etc.), medical conditions, past tutoring experience, or anything else that would help us tutor your student effectively. All information is confidential."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SECTION 4: SCHEDULE ========== -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <div class="section-title">Preferred Schedule</div>
+        </div>
+        <p class="section-sub">Check all time slots that would work for your student. We'll find the best fit together.</p>
+
+        <div class="slot-grid">
+          <label class="slot-item"><input type="checkbox" name="preferred_slots[]" value="Weekday Mornings"> Weekday Mornings</label>
+          <label class="slot-item"><input type="checkbox" name="preferred_slots[]" value="Weekday Afternoons"> Weekday Afternoons</label>
+          <label class="slot-item"><input type="checkbox" name="preferred_slots[]" value="Weekday Evenings"> Weekday Evenings</label>
+          <label class="slot-item"><input type="checkbox" name="preferred_slots[]" value="Weekend Mornings"> Weekend Mornings</label>
+          <label class="slot-item"><input type="checkbox" name="preferred_slots[]" value="Weekend Afternoons"> Weekend Afternoons</label>
+          <label class="slot-item"><input type="checkbox" name="preferred_slots[]" value="Weekend Evenings"> Weekend Evenings</label>
+        </div>
+
+        <div class="field-row" style="margin-top: 20px;">
+          <div>
+            <label for="frequency">Desired Frequency <span class="required">*</span></label>
+            <select id="frequency" name="frequency" required>
+              <option value="">— How often do you want sessions? —</option>
+              <option>Once per week (1 hour)</option>
+              <option>Once per week (2 hours)</option>
+              <option>Twice per week (1 hour each)</option>
+              <option>Twice per week (2 hours each)</option>
+              <option>Three or more times per week</option>
+              <option>Intensive / crash course (short-term)</option>
+              <option>Not sure — need advice</option>
+            </select>
+          </div>
+          <div>
+            <label for="format">Preferred Format <span class="required">*</span></label>
+            <select id="format" name="format" required>
+              <option value="">— In-person or online? —</option>
+              <option>In-person (Michigan area)</option>
+              <option>Online (video call)</option>
+              <option>Hybrid (mix of both)</option>
+              <option>Either works</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-top: 14px; grid-template-columns: 1fr;">
+          <div>
+            <label for="start-date">When would you like to start?</label>
+            <input type="text" id="start-date" name="start_date" placeholder="e.g., 'ASAP', 'Next month', 'Before test date on March 8'">
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SECTION 5: HOW DID YOU HEAR ========== -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <div class="section-title">How Did You Hear About Us?</div>
+        </div>
+
+        <div class="field-row field-full" style="grid-template-columns: 1fr;">
+          <div>
+            <select name="how_heard" required>
+              <option value="">— Select one —</option>
+              <option>Google search</option>
+              <option>Facebook</option>
+              <option>Referred by a friend or parent</option>
+              <option>Referred by a current/past student</option>
+              <option>Local community (Nextdoor, school newsletter, flyer)</option>
+              <option>YouTube</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SUBMIT ========== -->
+      <div class="submit-area">
+        <button type="submit" class="submit-btn">Submit Intake Form →</button>
+        <p class="submit-note">Dr. Jain will reach out within 24 hours to confirm your free consultation.</p>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 ASTA Academy · <a href="mailto:astaacademy26@gmail.com">astaacademy26@gmail.com</a> · (832) 623-1801
+</footer>
+
+</body>
+</html>

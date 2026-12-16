@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — ASTA Academy</title>
+<meta name="description" content="Thanks for submitting your intake form to ASTA Academy. Dr. Jain will reach out within 24 hours.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1e3a6f;
+    --navy-light: #2563a8;
+    --gold: #e8a838;
+    --cream: #f8f6f0;
+    --green: #1f7a5c;
+    --green-soft: #e1f5ee;
+    --text: #1C1C1E;
+    --text-muted: #6B6B6E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  nav {
+    background: var(--navy);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-logo {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(30,58,111,0.1);
+    padding: 48px 40px;
+    max-width: 560px;
+    text-align: center;
+  }
+  .check-circle {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    background: var(--green-soft);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    font-size: 36px;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .lead {
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .next-steps {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .next-steps h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.15s;
+  }
+  .cta:hover { background: #d69423; transform: translateY(-1px); }
+  .contact {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .contact a { color: var(--navy); text-decoration: none; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <span>★ ASTA Academy</span>
+  </a>
+</nav>
+
+<div class="main">
+  <div class="card">
+    <div class="check-circle">✓</div>
+    <h1>Thanks! We got your intake form.</h1>
+    <p class="lead">Dr. Jain will review your details and reach out within <strong>24 hours</strong> to schedule your free consultation.</p>
+
+    <div class="next-steps">
+      <h3>What happens next:</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div><strong>Within 24 hours:</strong> Dr. Jain emails or texts you to set up a free 30-minute intro call.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div><strong>Free consultation:</strong> We discuss your student's goals, run a quick diagnostic, and build a plan.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div><strong>Start tutoring:</strong> First paid session scheduled at your preferred time.</div>
+      </div>
+    </div>
+
+    <a href="index.html" class="cta">← Back to Home</a>
+
+    <div class="contact">
+      Questions in the meantime? <br>
+      📞 <a href="tel:+18326231801">(832) 623-1801</a> &nbsp;·&nbsp; ✉️ <a href="mailto:astaacademy26@gmail.com">astaacademy26@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
